@@ -1,0 +1,21 @@
+{% extends "layouts/base.html" %}
+
+{% block title %}
+    Task 5 - Book Statistics
+{% endblock title %}
+
+{% block content %}
+
+<h2>Book Statistics</h2>
+
+<p>Number of books: {{ result.total_books }}</p>
+
+<p>Total price: {{ result.total_price }}</p>
+
+<p>Average price: {{ result.average_price }}</p>
+
+<p>Maximum price: {{ result.maximum_price }}</p>
+
+<p>Minimum price: {{ result.minimum_price }}</p>
+
+{% endblock content %}

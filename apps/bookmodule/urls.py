@@ -11,7 +11,13 @@ urlpatterns = [
     path('html5/listing',views.listing,name='listing'),
     path('html5/tables', views.tables, name='tables'),
     path('search',views.search,name='books.search'),
-    path('simple/query/', views.simple_query),
+    path('simple/query/',views.simple_query),
     path('complex/query', views.complex_query),
+    path('lab8/task1', views.task1, name='task1'),
+    path('lab8/task2', views.task2,name='task2'),
+    path('lab8/task3', views.task3, name='task3'),
+    path('lab8/task4', views.task4, name='task4'),
+    path('lab8/task5', views.task5, name='task5'),
+    path('lab8/task7', views.task7, name='task7'),
 
 ]

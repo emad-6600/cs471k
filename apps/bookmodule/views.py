@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse
-from .models import Book
+from .models import Book, Student, Address
+from django.db.models import Count, Sum, Avg, Max, Min
 
 
 def index(request):
@@ -81,5 +82,55 @@ def complex_query(request):
         return render(request, 'bookmodule/bookList.html', {'books': mybooks})
     else:
         return render(request, 'bookmodule/index.html')
+
+
+
+def task1(request):
+          books = Book.objects.filter(Q(price__lte=80))
+          return render(request, 'bookmodule/lab8.html', {'books': books})
+
+def task2(request):
+    books = Book.objects.filter(
+        Q(edition__gt=3) &
+        (
+            Q(title__icontains='qu') |
+          Q(author__icontains='qu')
+          )
+    )
+    return render(request, 'bookmodule/lab8.html', {'books': books})
+
+def task3(request):
+    books = Book.objects.filter(
+        Q(edition__lte=3) &
+        (~Q(title__icontains='qu') |
+          ~Q(author__icontains='qu'))
+    )
+
+    return render(request, 'bookmodule/lab8.html', {'books': books})
+
+def task4(request):
+    books = Book.objects.all().order_by('title')
+    return render(request, 'bookmodule/lab8.html', {'books': books})
+
+def task5(request):
+    result = Book.objects.aggregate(
+        total_books=Count('id'),
+        total_price=Sum('price'),
+        average_price=Avg('price'),
+        maximum_price=Max('price'),
+        minimum_price=Min('price')
+    )
+
+    return render(request, 'bookmodule/lab8t5.html', {'result': result})
+
+def task7(request):
+
+    students = Student.objects.values( 'address__city' ).annotate(
+        total=Count('id')
+    )
+
+    return render(request, 'bookmodule/lab8t7.html', {'students': students})
+    
+    
 
 
