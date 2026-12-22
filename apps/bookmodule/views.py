@@ -1,7 +1,99 @@
 from django.shortcuts import render
 from django.http import HttpResponse
 from .models import Book, Student, Address
-from django.db.models import Count, Sum, Avg, Max, Min
+from django.db.models import Count, Sum, Avg, Max, Min, F, Value
+from django.db.models import Q
+from .models import Publisher
+
+
+
+
+
+def lab9_task1(request):
+    total = Book.objects.aggregate(total=Sum('quantity'))['total']
+
+    if total:
+        books = Book.objects.annotate(
+            percentage=F('quantity') * 100.0 / total
+        )
+    else:
+        books = Book.objects.annotate(
+            percentage=Value(0.0)
+        )
+
+    return render(request, 'bookmodule/lab9_task1.html',
+                  {'books': books})
+
+
+def lab9_task2(request):
+    publishers = Publisher.objects.annotate(
+        total_stock=Sum('book__quantity')
+    )
+
+    return render(request, 'bookmodule/lab9_task2.html',
+                  {'publishers': publishers})
+
+def lab9_task3(request):
+    publishers = Publisher.objects.annotate(
+        oldest_book=Min('book__pubdate')
+    )
+
+    return render(request, 'bookmodule/lab9_task3.html',
+                  {'publishers': publishers})
+
+def lab9_task4(request):
+    publishers = Publisher.objects.annotate(
+        avg_price=Avg('book__price'),
+        min_price=Min('book__price'),
+        max_price=Max('book__price')
+    )
+
+    return render(request, 'bookmodule/lab9_task4.html',
+                  {'publishers': publishers})
+
+
+def lab9_task5(request):
+    publishers = Publisher.objects.annotate(
+        book_count=Count('book', filter=Q(book__rating__gte=4)),
+        total_quantity=Sum('book__quantity', filter=Q(book__rating__gte=4), default=0)
+    )
+
+    return render(request, 'bookmodule/lab9_task5.html',
+                  {'publishers': publishers})
+
+def lab9_task6(request):
+    publishers = Publisher.objects.annotate(
+        book_count=Count('book', filter=Q(
+            book__price__gt=50,
+            book__quantity__lt=5,
+            book__quantity__gte=1
+        ))
+    )
+
+    return render(request, 'bookmodule/lab9_task6.html',
+                  {'publishers': publishers})
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 def index(request):

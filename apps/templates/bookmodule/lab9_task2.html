@@ -1,0 +1,8 @@
+<h1>Publishers</h1>
+
+{% for publisher in publishers %}
+    <p>
+        {{ publisher.name }} -
+        {{ publisher.total_stock }}
+    </p>
+{% endfor %}

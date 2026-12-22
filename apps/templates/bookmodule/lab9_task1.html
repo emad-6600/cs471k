@@ -1,0 +1,10 @@
+<h1>Book Availability</h1>
+
+<ul>
+    {% for book in books %}
+        <li>
+            {{ book.title }} -
+            {{ book.percentage|floatformat:2 }}%
+        </li>
+    {% endfor %}
+</ul>

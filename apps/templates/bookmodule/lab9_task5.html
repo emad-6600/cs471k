@@ -1,0 +1,7 @@
+<h1>Highly Rated Books</h1>
+
+{% for publisher in publishers %}
+    <h3>{{ publisher.name }}</h3>
+    <p>Book Count: {{ publisher.book_count }}</p>
+    <p>Quantity: {{ publisher.total_quantity }}</p>
+{% endfor %}
