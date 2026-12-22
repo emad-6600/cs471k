@@ -25,5 +25,9 @@ urlpatterns = [
     path('lab9/task4', views.lab9_task4),
     path('lab9/task5', views.lab9_task5),
     path('lab9/task6', views.lab9_task6),
+    path('lab10_part2/listbooks', views.listbooks, name='listbooks'),
+    path('lab10_part2/addbook', views.addbook, name='addbook'),
+    path('lab10_part2/editbook/<int:book_id>', views.editbook, name='editbook'),
+    path('lab10_part2/deletebook/<int:book_id>', views.deletebook, name='deletebook'),
 
 ]

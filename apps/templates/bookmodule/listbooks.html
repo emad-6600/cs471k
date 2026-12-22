@@ -1,0 +1,18 @@
+<h1>Books List</h1>
+
+<a href="/books/lab10_part2/addbook">Add Book</a>
+
+{% for book in books %}
+
+    <p>{{ book.title }}</p>
+
+    <a href="/books/lab10_part2/editbook/{{ book.id }}">
+        Edit
+    </a>
+
+    <form method="POST" action="/books/lab10_part2/deletebook/{{ book.id }}">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+    </form>
+
+{% endfor %}
